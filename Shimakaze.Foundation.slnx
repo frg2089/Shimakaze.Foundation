@@ -12,6 +12,7 @@
     <File Path="LICENSE" />
     <File Path="nuget.config" />
   </Folder>
+  <Project Path="src/Shimakaze.Foundation.Input.Cursors/Shimakaze.Foundation.Input.Cursors.csproj" />
   <Project Path="src/Shimakaze.Foundation.Rendering/Shimakaze.Foundation.Rendering.csproj" />
   <Project Path="src/Shimakaze.Foundation.Runtime.Threading/Shimakaze.Foundation.Runtime.Threading.csproj" />
   <Project Path="src/Shimakaze.Foundation.Runtime/Shimakaze.Foundation.Runtime.csproj" />
