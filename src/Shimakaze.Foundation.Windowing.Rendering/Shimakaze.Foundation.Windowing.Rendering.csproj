@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shimakaze.Foundation.Rendering\Shimakaze.Foundation.Rendering.csproj" />
+    <ProjectReference Include="..\Shimakaze.Foundation.Windowing\Shimakaze.Foundation.Windowing.csproj" />
+  </ItemGroup>
+
+</Project>

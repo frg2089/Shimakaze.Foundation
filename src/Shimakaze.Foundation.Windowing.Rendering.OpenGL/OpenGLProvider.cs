@@ -1,0 +1,12 @@
+﻿using Shimakaze.Foundation.Rendering;
+
+using Silk.NET.Windowing;
+
+namespace Shimakaze.Foundation.Windowing.Rendering.OpenGL;
+
+public sealed class OpenGLWindowRendererProvider : WindowRendererProvider
+{
+    protected override IRenderTarget Create(IWindow window) => new OpenGLRenderTarget(window);
+
+    public override WindowOptions CreateOptions() => WindowOptions.Default;
+}

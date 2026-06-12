@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Silk.NET.OpenGL" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Shimakaze.Foundation.Windowing.Rendering\Shimakaze.Foundation.Windowing.Rendering.csproj" />
+  </ItemGroup>
+</Project>
