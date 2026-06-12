@@ -19,6 +19,14 @@ public partial class PlatformWindow : IDisposable
         get => new(_native.Size.X, _native.Size.Y);
         set => _native.Size = new((int)value.Width, (int)value.Height);
     }
+    public bool IsInitialized => _native.IsInitialized;
+    public bool VSync
+    {
+        get => _native.VSync;
+        set => _native.VSync = value;
+    }
+
+    internal bool IsClosing => _native.IsClosing;
 
     public event UIEventHandler<PlatformWindow, WindowMoveEventArgs>? Move;
     public event UIEventHandler<PlatformWindow, WindowStateChangedEventArgs>? StateChanged;
@@ -35,9 +43,6 @@ public partial class PlatformWindow : IDisposable
 
     public event UIEventHandler<PlatformWindow, FileDropEventArgs>? FileDrop;
 
-    public bool IsInitialized => _native.IsInitialized;
-
-    internal bool IsClosing => _native.IsClosing;
 
     internal void SetNative(IWindow native)
     {

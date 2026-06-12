@@ -8,5 +8,8 @@ public sealed class OpenGLPlatformWindowRendererProvider : PlatformWindowRendere
 {
     protected override IRenderTarget Create(IWindow window) => new OpenGLRenderTarget(window);
 
-    public override WindowOptions CreateOptions() => WindowOptions.Default;
+    public override WindowOptions CreateOptions() => WindowOptions.Default with
+    {
+        VSync = false
+    };
 }

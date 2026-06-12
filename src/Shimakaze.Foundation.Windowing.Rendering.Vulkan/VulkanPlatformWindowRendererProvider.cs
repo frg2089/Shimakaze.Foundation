@@ -8,5 +8,8 @@ public sealed class VulkanPlatformWindowRendererProvider : PlatformWindowRendere
 {
     protected override IRenderTarget Create(IWindow window) => new VulkanRenderTarget(window);
 
-    public override WindowOptions CreateOptions() => WindowOptions.DefaultVulkan;
+    public override WindowOptions CreateOptions() => WindowOptions.DefaultVulkan with
+    {
+        VSync = false
+    };
 }
