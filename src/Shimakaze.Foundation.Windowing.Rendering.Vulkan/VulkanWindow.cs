@@ -224,8 +224,11 @@ internal sealed class VulkanWindow : IDisposable
         return new(width, height);
     }
 
-    private static PresentModeKHR ChooseSwapPresentMode(IEnumerable<PresentModeKHR> availablePresentModes)
+    private PresentModeKHR ChooseSwapPresentMode(IEnumerable<PresentModeKHR> availablePresentModes)
     {
+        if(_window.VSync)
+            return PresentModeKHR.FifoKhr;
+
         foreach (var availablePresentMode in availablePresentModes)
         {
             if (availablePresentMode is PresentModeKHR.MailboxKhr)

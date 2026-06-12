@@ -14,6 +14,7 @@ internal sealed partial class VulkanRenderTarget : IRenderTarget
     private readonly VulkanWindow _vulkanWindow;
     private ulong _frames;
     private Vector2D<int> _size;
+    private bool _vsync;
 
     private bool _disposedValue;
 
@@ -27,16 +28,16 @@ internal sealed partial class VulkanRenderTarget : IRenderTarget
         s_vulkanApplication ??= new(window.VkSurface);
         _vulkanWindow = new(_window, s_vulkanApplication);
 
-        _size = _window.FramebufferSize;
+        RecordWindowState();
         _vulkanWindow.CreateSwapChain();
     }
 
     public SKSurface Begin()
     {
-        if (_size != _window.FramebufferSize)
+        if (WindowStateChanged())
         {
             _vulkanWindow.RecreateSwapChain();
-            _size = _window.FramebufferSize;
+            RecordWindowState();
         }
 
         return _vulkanWindow.GetCurrent(_frames++);
@@ -45,6 +46,23 @@ internal sealed partial class VulkanRenderTarget : IRenderTarget
     public void End()
     {
         _vulkanWindow.End();
+    }
+
+    private void RecordWindowState()
+    {
+        _size = _window.FramebufferSize;
+        _vsync = _window.VSync;
+    }
+
+    private bool WindowStateChanged()
+    {
+        if (_size != _window.FramebufferSize)
+            return true;
+
+        if (_vsync != _window.VSync)
+            return true;
+
+        return false;
     }
 
     private void Dispose(bool disposing)

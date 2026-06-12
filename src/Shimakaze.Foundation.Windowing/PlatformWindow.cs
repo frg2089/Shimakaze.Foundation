@@ -19,7 +19,13 @@ public partial class PlatformWindow : IDisposable
         get => new(_native.Size.X, _native.Size.Y);
         set => _native.Size = new((int)value.Width, (int)value.Height);
     }
+
     public bool IsInitialized => _native.IsInitialized;
+
+    /// <summary>
+    /// Gets or sets whether vertical synchronization (VSync) is enabled,
+    /// synchronizing the frame rate with the display's refresh rate.
+    /// </summary>
     public bool VSync
     {
         get => _native.VSync;
