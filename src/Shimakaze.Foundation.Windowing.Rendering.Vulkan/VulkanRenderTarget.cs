@@ -73,5 +73,4 @@ internal sealed partial class VulkanRenderTarget : IRenderTarget
         Dispose(disposing: true);
         GC.SuppressFinalize(this);
     }
-
 }

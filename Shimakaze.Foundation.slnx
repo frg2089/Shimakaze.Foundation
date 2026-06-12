@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/example/">
+    <Project Path="example/ColorScreen/ColorScreen.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
     <File Path=".gitattributes" />
@@ -12,6 +15,7 @@
   <Project Path="src/Shimakaze.Foundation.Rendering/Shimakaze.Foundation.Rendering.csproj" />
   <Project Path="src/Shimakaze.Foundation.Runtime.Threading/Shimakaze.Foundation.Runtime.Threading.csproj" />
   <Project Path="src/Shimakaze.Foundation.Runtime/Shimakaze.Foundation.Runtime.csproj" />
+  <Project Path="src/Shimakaze.Foundation.Windowing.GLFW/Shimakaze.Foundation.Windowing.GLFW.csproj" />
   <Project Path="src/Shimakaze.Foundation.Windowing.Rendering.OpenGL/Shimakaze.Foundation.Windowing.Rendering.OpenGL.csproj" />
   <Project Path="src/Shimakaze.Foundation.Windowing.Rendering.Vulkan/Shimakaze.Foundation.Windowing.Rendering.Vulkan.csproj" />
   <Project Path="src/Shimakaze.Foundation.Windowing.Rendering/Shimakaze.Foundation.Windowing.Rendering.csproj" />

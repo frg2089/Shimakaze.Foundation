@@ -10,7 +10,10 @@ public class PlatformWindowManager() : IApplicationLifecycle, IDisposable
     private readonly Lock _lock = new();
 
     private bool _initialized = false;
+    private bool _requestShutdown = false;
     private bool _disposedValue;
+
+    bool IApplicationLifecycle.RequestShutdown => _requestShutdown;
 
     internal void Register(PlatformWindow window, IWindow native)
     {
@@ -18,8 +21,7 @@ public class PlatformWindowManager() : IApplicationLifecycle, IDisposable
             return;
 
         window.SetNative(native);
-        var node = _windows.AddLast(window);
-        window.Closed += (_, _) => _windows.Remove(node);
+        _windows.AddLast(window);
 
         lock (_lock)
         {
@@ -50,16 +52,25 @@ public class PlatformWindowManager() : IApplicationLifecycle, IDisposable
 
     void IApplicationLifecycle.OnLoop()
     {
+        if (_windows.Count == 0)
+        {
+            _requestShutdown = true;
+            return;
+        }
+
         var node = _windows.First;
         while (node != null)
         {
             var window = node.Value;
             window.OnLoop();
+            if (window.IsClosing)
+            {
+                _windows.Remove(node);
+                window.Dispose();
+            }
             node = node.Next;
         }
     }
-
-
 
     protected virtual void Dispose(bool disposing)
     {

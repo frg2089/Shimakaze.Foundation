@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 
+using Silk.NET.Core;
 using Silk.NET.Core.Contexts;
 using Silk.NET.Core.Native;
 using Silk.NET.Vulkan;
@@ -106,7 +107,9 @@ internal sealed class VulkanApplication : IDisposable
                 PApplicationInfo = &appInfo,
             };
 
+#pragma warning disable IDE0018
             DebugUtilsMessengerCreateInfoEXT debugCreateInfo;
+#pragma warning restore IDE0018
             if (s_enableValidationLayers)
             {
                 memory = SilkMarshal.StringArrayToMemory([.. ValidationLayers], NativeStringEncoding.UTF8);
@@ -169,7 +172,6 @@ internal sealed class VulkanApplication : IDisposable
         Surface = _vkSurface.Create<AllocationCallbacks>(Instance.ToHandle(), null).ToSurface();
     }
 
-
     [MemberNotNull(nameof(PhysicalDevice), nameof(Indices), nameof(SwapChainSupport))]
     private void PickPhysicalDevice()
     {
@@ -191,7 +193,6 @@ internal sealed class VulkanApplication : IDisposable
         Indices = FindQueueFamilies(PhysicalDevice);
         SwapChainSupport = QuerySwapChainSupport(PhysicalDevice);
     }
-
 
     private int RateDeviceSuitability(PhysicalDevice device)
     {
@@ -250,7 +251,6 @@ internal sealed class VulkanApplication : IDisposable
             i++;
         }
 
-
         return indices;
     }
 
@@ -283,7 +283,6 @@ internal sealed class VulkanApplication : IDisposable
         return details;
     }
 
-
     [MemberNotNull(nameof(Device), nameof(GraphicsQueue), nameof(PresentQueue))]
     private unsafe void CreateLogicalDevice()
     {
@@ -291,7 +290,7 @@ internal sealed class VulkanApplication : IDisposable
 
         List<DeviceQueueCreateInfo> queueCreateInfoList = [];
         float queuePriority = 1.0f;
-        foreach (var queueFamily in new[] {
+        foreach (uint queueFamily in new[] {
                 Indices.GraphicsFamily.Value,
                 Indices.PresentFamily.Value
             }.Distinct())
@@ -456,7 +455,6 @@ internal sealed class VulkanApplication : IDisposable
 
         return 0;
     }
-
 
     [Conditional("DEBUG")]
     private static void InitializeEnableValidationLayers()

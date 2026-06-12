@@ -6,7 +6,7 @@ using Silk.NET.Windowing;
 
 namespace Shimakaze.Foundation.Windowing.Rendering;
 
-public abstract class WindowRendererProvider : IWindowOptionsProvider
+public abstract class PlatformWindowRendererProvider : IWindowOptionsProvider
 {
     private readonly ConcurrentDictionary<PlatformWindow, IRenderTarget> _cache = [];
     public BaseRenderer GetRenderer(PlatformWindow window) => new(_cache.GetOrAdd(

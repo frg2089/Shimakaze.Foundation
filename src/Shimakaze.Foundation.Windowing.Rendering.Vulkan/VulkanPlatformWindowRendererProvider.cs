@@ -4,7 +4,7 @@ using Silk.NET.Windowing;
 
 namespace Shimakaze.Foundation.Windowing.Rendering.Vulkan;
 
-public sealed class VulkanWindowRendererProvider : WindowRendererProvider
+public sealed class VulkanPlatformWindowRendererProvider : PlatformWindowRendererProvider
 {
     protected override IRenderTarget Create(IWindow window) => new VulkanRenderTarget(window);
 

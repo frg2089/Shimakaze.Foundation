@@ -1,7 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Drawing;
 
-using Shimakaze.Foundation.Runtime;
 using Shimakaze.Foundation.Windowing.Events;
 
 using Silk.NET.Maths;
@@ -38,6 +37,8 @@ public partial class PlatformWindow : IDisposable
 
     public bool IsInitialized => _native.IsInitialized;
 
+    internal bool IsClosing => _native.IsClosing;
+
     internal void SetNative(IWindow native)
     {
         native.Move += OnMove;
@@ -61,6 +62,11 @@ public partial class PlatformWindow : IDisposable
         _native.DoEvents();
         _native.DoUpdate();
         _native.DoRender();
+        if (IsClosing)
+        {
+            _native.DoEvents();
+            _native.Reset();
+        }
     }
 
     protected virtual void OnMove(Vector2D<int> position)
@@ -100,6 +106,8 @@ public partial class PlatformWindow : IDisposable
 
     protected virtual void OnFileDrop(string[] paths)
         => FileDrop?.Invoke(this, new(paths));
+
+    public void Close() => _native.Close();
 
     protected virtual void Dispose(bool disposing)
     {

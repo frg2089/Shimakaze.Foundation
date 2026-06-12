@@ -44,12 +44,19 @@ public class Application(Dispatcher dispatcher, IEnumerable<IApplicationLifecycl
             }
 
             foreach (var lifecycle in lifecycles)
+            {
                 lifecycle.OnLoop();
+                if (lifecycle.RequestShutdown)
+                    goto End;
+            }
 
             Thread.Yield();
         }
 
+    End:
         foreach (var lifecycle in lifecycles.Reverse())
             lifecycle.OnAfterLoop();
     }
+
+    public void Shutdown() => _cancellationTokenSource.Cancel();
 }

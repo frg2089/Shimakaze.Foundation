@@ -27,7 +27,6 @@ internal class DispatcherTask : IDispatcherTask
 
     public CancellationToken CancellationToken { get; }
 
-
     public virtual void Invoke()
     {
         if (_status is not DispatcherTaskStatus.WaitingToRun)

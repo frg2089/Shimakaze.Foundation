@@ -39,7 +39,6 @@ internal static class DebugExtensions
             }
             Debug.Unindent();
         }
-
     }
 }
 

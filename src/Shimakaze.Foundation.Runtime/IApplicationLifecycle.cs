@@ -1,7 +1,9 @@
-namespace Shimakaze.Foundation.Runtime;
+﻿namespace Shimakaze.Foundation.Runtime;
 
 public interface IApplicationLifecycle
 {
+    bool RequestShutdown { get; }
+
     /// <summary>
     /// 主循环前执行（通常用于初始化资源、预加载等）
     /// </summary>

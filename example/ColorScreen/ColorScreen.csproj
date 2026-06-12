@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shimakaze.Foundation.Runtime\Shimakaze.Foundation.Runtime.csproj" />
+    <ProjectReference Include="..\..\src\Shimakaze.Foundation.Windowing.GLFW\Shimakaze.Foundation.Windowing.GLFW.csproj" />
+    <ProjectReference Include="..\..\src\Shimakaze.Foundation.Windowing.Rendering.OpenGL\Shimakaze.Foundation.Windowing.Rendering.OpenGL.csproj" />
+    <ProjectReference Include="..\..\src\Shimakaze.Foundation.Windowing.Rendering.Vulkan\Shimakaze.Foundation.Windowing.Rendering.Vulkan.csproj" />
+  </ItemGroup>
+
+</Project>

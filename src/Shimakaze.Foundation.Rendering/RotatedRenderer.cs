@@ -53,8 +53,8 @@ public sealed class RotatedRenderer : Renderer, IDisposable
         float sinTheta = MathF.Sin(-Radians);
 
         point = new(
-            point.X * cosTheta - point.Y * sinTheta,
-            point.X * sinTheta + point.Y * cosTheta);
+            (point.X * cosTheta) - (point.Y * sinTheta),
+            (point.X * sinTheta) + (point.Y * cosTheta));
 
         point += _origin;
 

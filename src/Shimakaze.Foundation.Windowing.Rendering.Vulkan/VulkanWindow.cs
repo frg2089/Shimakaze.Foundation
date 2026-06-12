@@ -158,7 +158,7 @@ internal sealed class VulkanWindow : IDisposable
 
         _swapChainExtent = extent;
 
-        var imageCount = uint.Clamp(
+        uint imageCount = uint.Clamp(
             swapChainSupport.Capabilities.MinImageCount + 1,
             swapChainSupport.Capabilities.MinImageCount,
             swapChainSupport.Capabilities.MaxImageCount > 0
@@ -255,7 +255,7 @@ internal sealed class VulkanWindow : IDisposable
         Debug.Assert(!_application.GRContext.IsAbandoned);
         Debug.Assert(_application.Indices.IsComplete);
 
-        var frame = (int)(currentFrame % MAX_FRAMES_IN_FLIGHT);
+        int frame = (int)(currentFrame % MAX_FRAMES_IN_FLIGHT);
 
         // 0. If the swapchain was flagged as suboptimal by a previous Present,
         //    recreate it now — before touching any fences. Doing this in End()
@@ -285,15 +285,15 @@ internal sealed class VulkanWindow : IDisposable
 
         if (acquireResult is Result.ErrorOutOfDateKhr)
         {
-           RecreateSwapChain();
-           // Retry once after recreation
-           acquireResult = _khrSwapchain.AcquireNextImage(
-               _application.Device,
-               _swapchain,
-               ulong.MaxValue,
-               _imageAvailableSemaphores[frame],
-               default,
-               ref imageIndex);
+            RecreateSwapChain();
+            // Retry once after recreation
+            acquireResult = _khrSwapchain.AcquireNextImage(
+                _application.Device,
+                _swapchain,
+                ulong.MaxValue,
+                _imageAvailableSemaphores[frame],
+                default,
+                ref imageIndex);
         }
 
         // VK_SUBOPTIMAL_KHR is still usable, but flag for recreation
@@ -406,8 +406,8 @@ internal sealed class VulkanWindow : IDisposable
         _application.GRContext.Flush();
 
         // 2. Record layout transition into command buffer (does NOT submit yet)
-        var frame = _currentFrameIndex;
-        var imageIndex = _currentImageIndex;
+        int frame = _currentFrameIndex;
+        uint imageIndex = _currentImageIndex;
         RecordLayoutTransition(
             _swapChainImages[imageIndex],
             ImageLayout.ColorAttachmentOptimal,
@@ -585,5 +585,4 @@ internal sealed class VulkanWindow : IDisposable
     {
         DisposeCore();
     }
-
 }
