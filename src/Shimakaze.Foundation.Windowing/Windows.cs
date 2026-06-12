@@ -11,7 +11,7 @@ using Windows.Win32.Foundation;
 using Windows.Win32.Graphics.Dwm;
 using Windows.Win32.UI.WindowsAndMessaging;
 
-namespace Shimakaze.Foundation.Windowing.GLFW;
+namespace Shimakaze.Foundation.Windowing;
 
 [SupportedOSPlatform("windows")]
 internal static class Windows

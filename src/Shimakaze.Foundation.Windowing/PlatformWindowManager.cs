@@ -20,6 +20,9 @@ public class PlatformWindowManager() : IApplicationLifecycle, IDisposable
         if (_windows.Contains(window))
             return;
 
+        if (OperatingSystem.IsWindows())
+            Windows.Register(native);
+
         window.SetNative(native);
         _windows.AddLast(window);
 

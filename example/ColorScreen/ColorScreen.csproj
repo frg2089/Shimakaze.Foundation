@@ -9,6 +9,7 @@
     <ProjectReference Include="..\..\src\Shimakaze.Foundation.Windowing.GLFW\Shimakaze.Foundation.Windowing.GLFW.csproj" />
     <ProjectReference Include="..\..\src\Shimakaze.Foundation.Windowing.Rendering.OpenGL\Shimakaze.Foundation.Windowing.Rendering.OpenGL.csproj" />
     <ProjectReference Include="..\..\src\Shimakaze.Foundation.Windowing.Rendering.Vulkan\Shimakaze.Foundation.Windowing.Rendering.Vulkan.csproj" />
+    <ProjectReference Include="..\..\src\Shimakaze.Foundation.Windowing.SDL\Shimakaze.Foundation.Windowing.SDL.csproj" />
   </ItemGroup>
 
 </Project>

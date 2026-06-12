@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  
+  <ItemGroup>
+    <PackageReference Include="Silk.NET.Windowing.Sdl" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <ProjectReference Include="..\Shimakaze.Foundation.Windowing\Shimakaze.Foundation.Windowing.csproj" />
+  </ItemGroup>
+</Project>

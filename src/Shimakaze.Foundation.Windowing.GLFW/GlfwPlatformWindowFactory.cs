@@ -15,9 +15,6 @@ public sealed class GlfwPlatformWindowFactory(
 
         IWindow window = Window.Create(windowOptionsProvider.CreateOptions());
 
-        if (OperatingSystem.IsWindows())
-            Windows.Register(window);
-
         return window;
     }
 }

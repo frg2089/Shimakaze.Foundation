@@ -19,5 +19,6 @@
   <Project Path="src/Shimakaze.Foundation.Windowing.Rendering.OpenGL/Shimakaze.Foundation.Windowing.Rendering.OpenGL.csproj" />
   <Project Path="src/Shimakaze.Foundation.Windowing.Rendering.Vulkan/Shimakaze.Foundation.Windowing.Rendering.Vulkan.csproj" />
   <Project Path="src/Shimakaze.Foundation.Windowing.Rendering/Shimakaze.Foundation.Windowing.Rendering.csproj" />
+  <Project Path="src/Shimakaze.Foundation.Windowing.SDL/Shimakaze.Foundation.Windowing.SDL.csproj" />
   <Project Path="src/Shimakaze.Foundation.Windowing/Shimakaze.Foundation.Windowing.csproj" />
 </Solution>

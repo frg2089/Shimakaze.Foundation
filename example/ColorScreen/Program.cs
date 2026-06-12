@@ -9,6 +9,8 @@ using Shimakaze.Foundation.Windowing;
 using Shimakaze.Foundation.Windowing.GLFW;
 using Shimakaze.Foundation.Windowing.Rendering;
 using Shimakaze.Foundation.Windowing.Rendering.OpenGL;
+using Shimakaze.Foundation.Windowing.Rendering.Vulkan;
+using Shimakaze.Foundation.Windowing.SDL;
 
 using Silk.NET.Windowing;
 
@@ -18,14 +20,15 @@ Console.WriteLine("Hello, World!");
 
 var builder = ApplicationBuilder.Create();
 
-builder.Services.AddPlatformWindowFactory<GlfwPlatformWindowFactory>();
+//builder.Services.AddPlatformWindowFactory<GlfwPlatformWindowFactory>();
+builder.Services.AddPlatformWindowFactory<SdlPlatformWindowFactory>();
 
-builder.Services.AddPlatformWindowRendererProvider<OpenGLPlatformWindowRendererProvider>();
-//builder.Services.AddPlatformWindowRendererProvider<VulkanPlatformWindowRendererProvider>();
+//builder.Services.AddPlatformWindowRendererProvider<OpenGLPlatformWindowRendererProvider>();
+builder.Services.AddPlatformWindowRendererProvider<VulkanPlatformWindowRendererProvider>();
 
 builder.Services.AddSingleton<PlatformWindow, MainWindow>();
 
-var app = builder.Build();
+Application app = builder.Build();
 
 await app.RunAsync();
 
@@ -49,7 +52,7 @@ internal sealed class MainWindow(PlatformWindowRendererProvider rendererProvider
     protected override void OnInitialize()
     {
         base.OnInitialize();
-        var native = DangerousGetNative();
+        IWindow native = DangerousGetNative();
         Console.WriteLine(native.Native?.Kind);
     }
 
@@ -68,7 +71,7 @@ internal sealed class MainWindow(PlatformWindowRendererProvider rendererProvider
             _timeAccumulator = 0f;
         }
 
-        using var renderer = rendererProvider.GetRenderer(this);
+        using BaseRenderer renderer = rendererProvider.GetRenderer(this);
 
         renderer.Clear(Color.FromHsv((int)double.Floor(_time / 6 * 360), 100, 100));
         _time += deltaTime;
