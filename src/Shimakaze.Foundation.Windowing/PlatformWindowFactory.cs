@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using Shimakaze.Foundation.Runtime;
 
+using Silk.NET.Input;
 using Silk.NET.Windowing;
 
 namespace Shimakaze.Foundation.Windowing;
@@ -16,14 +17,14 @@ public abstract class PlatformWindowFactory(PlatformWindowManager windowManager,
         where TPlatformWindow : PlatformWindow
     {
         var platformWindow = ActivatorUtilities.CreateInstance<TPlatformWindow>(serviceProvider);
-        windowManager.Register(platformWindow, CreateWindow());
+        Patch(platformWindow);
         return platformWindow;
     }
 
     void IApplicationLifecycle.OnBeforeLoop()
     {
         foreach (var window in serviceProvider.GetServices<PlatformWindow>())
-            windowManager.Register(window, CreateWindow());
+            Patch(window);
     }
 
     void IApplicationLifecycle.OnAfterLoop()
@@ -34,5 +35,17 @@ public abstract class PlatformWindowFactory(PlatformWindowManager windowManager,
     {
     }
 
+    protected virtual void Patch(PlatformWindow window)
+    {
+        var native = CreateWindow();
+        if (OperatingSystem.IsWindows())
+            Windows.Register(native);
+
+        window.SetNative(native, CreateInputContext);
+        windowManager.Register(window);
+    }
+
     protected abstract IWindow CreateWindow();
+
+    protected abstract IInputContext CreateInputContext(IWindow window);
 }

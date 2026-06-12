@@ -15,15 +15,11 @@ public class PlatformWindowManager() : IApplicationLifecycle, IDisposable
 
     bool IApplicationLifecycle.RequestShutdown => _requestShutdown;
 
-    internal void Register(PlatformWindow window, IWindow native)
+    internal void Register(PlatformWindow window)
     {
         if (_windows.Contains(window))
             return;
 
-        if (OperatingSystem.IsWindows())
-            Windows.Register(native);
-
-        window.SetNative(native);
         _windows.AddLast(window);
 
         lock (_lock)

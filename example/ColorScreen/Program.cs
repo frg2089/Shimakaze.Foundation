@@ -12,6 +12,7 @@ using Shimakaze.Foundation.Windowing.Rendering.OpenGL;
 using Shimakaze.Foundation.Windowing.Rendering.Vulkan;
 using Shimakaze.Foundation.Windowing.SDL;
 
+using Silk.NET.Input;
 using Silk.NET.Windowing;
 
 using SkiaSharp;
@@ -54,6 +55,18 @@ internal sealed class MainWindow(PlatformWindowRendererProvider rendererProvider
         base.OnInitialize();
         IWindow native = DangerousGetNative();
         Console.WriteLine(native.Native?.Kind);
+    }
+
+    protected override void OnMouseDown(IMouse mouse, MouseButton button)
+    {
+        base.OnMouseDown(mouse, button);
+        Console.WriteLine($"Mouse {button} clicked at {mouse.Position}");
+    }
+
+    protected override void OnKeyboardKeyDown(IKeyboard keyboard, Key key, int scancode)
+    {
+        base.OnKeyboardKeyDown(keyboard, key, scancode);
+        Console.WriteLine($"Keyboard {key} down");
     }
 
     protected override void OnRender(double deltaTime)
