@@ -1,0 +1,10 @@
+﻿CFS_CANDIDATEPOS
+ImmGetCompositionString
+ImmGetContext
+ImmGetOpenStatus
+ImmReleaseContext
+ImmSetCandidateWindow
+ImmSetOpenStatus
+WM_IME_COMPOSITION
+WM_IME_ENDCOMPOSITION
+WM_IME_STARTCOMPOSITION
