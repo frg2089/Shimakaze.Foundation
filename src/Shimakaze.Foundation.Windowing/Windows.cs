@@ -9,7 +9,6 @@ using Silk.NET.Windowing;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.Graphics.Dwm;
-using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Shimakaze.Foundation.Windowing;
 
@@ -29,16 +28,15 @@ internal static class Windows
 
         var hwnd = (HWND)hWnd;
 
-        if (OperatingSystem.IsWindowsVersionAtLeast(5))
+        if (OperatingSystem.IsWindowsVersionAtLeast(5, 1, 2600))
         {
             unsafe
             {
-                uint threadId = Win32.GetWindowThreadProcessId(hwnd);
-                Win32.SetWindowsHookEx(
-                    WINDOWS_HOOK_ID.WH_CALLWNDPROC,
-                    &CallWndProc,
-                    null,
-                    threadId);
+                Win32.SetWindowSubclass(
+                    hwnd,
+                    &WndProc,
+                    1,
+                    0);
             }
         }
 
@@ -97,26 +95,13 @@ internal static class Windows
         }
     }
 
-    [SupportedOSPlatform("windows5.0")]
+    [SupportedOSPlatform("windows5.1.2600")]
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvStdcall)])]
-    private static unsafe LRESULT CallWndProc(int nCode, WPARAM wParam, LPARAM lParam)
+    private static LRESULT WndProc(HWND hWnd, uint uMsg, WPARAM wParam, LPARAM lParam, nuint uIdSubclass, nuint dwRefData)
     {
-        if (nCode >= 0)
-        {
-            var pMsg = (CWPSTRUCT*)lParam.Value;
+        if (uMsg == Win32.WM_SETTINGCHANGE)
+            SetWindowTitlebar(hWnd, AppThemeIsDark());
 
-            // 检查特定窗口的消息
-            if (pMsg->message == Win32.WM_SETTINGCHANGE)
-            {
-                SetWindowTitlebar(pMsg->hwnd, AppThemeIsDark());
-            }
-        }
-
-        if (nCode == Win32.WM_SETTINGCHANGE)
-        {
-
-        }
-
-        return Win32.CallNextHookEx(null, nCode, wParam, lParam);
+        return Win32.DefSubclassProc(hWnd, uMsg, wParam, lParam);
     }
 }

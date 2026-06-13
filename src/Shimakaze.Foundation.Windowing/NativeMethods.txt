@@ -1,7 +1,5 @@
-DwmSetWindowAttribute
-GetWindowThreadProcessId
-SetWindowsHookEx
-CallNextHookEx
-WM_SETTINGCHANGE
+﻿DefSubclassProc
 DWM_SYSTEMBACKDROP_TYPE
-CWPSTRUCT
+DwmSetWindowAttribute
+SetWindowSubclass
+WM_SETTINGCHANGE
