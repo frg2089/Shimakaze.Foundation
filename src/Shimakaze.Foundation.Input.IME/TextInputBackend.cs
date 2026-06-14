@@ -30,12 +30,13 @@ public abstract class TextInputBackend : IDisposable
     public event UIEventHandler<TextInputBackend>? StartComposition;
     public event UIEventHandler<TextInputBackend, CompositionEventArgs>? Composition;
     public event UIEventHandler<TextInputBackend, CompositionEndEventArgs>? EndComposition;
+    public event UIEventHandler<TextInputBackend>? CancelComposition;
 
     /// <summary>
     /// 初始化
     /// </summary>
     /// <param name="window"></param>
-    public abstract void Initialize(IWindow window);
+    public abstract void Initialize(PlatformWindow window);
 
     /// <summary>
     /// 输入框位置（候选框显示在其下方）
@@ -47,7 +48,7 @@ public abstract class TextInputBackend : IDisposable
     {
         IsComposition = true;
         CompositionText = string.Empty;
-        CompositionTextCursor = -1;
+        CompositionTextCursor = 0;
         StartComposition?.Invoke(this, EventArgs.Empty);
     }
 
@@ -63,8 +64,16 @@ public abstract class TextInputBackend : IDisposable
     {
         IsComposition = false;
         CompositionText = string.Empty;
-        CompositionTextCursor = -1;
+        CompositionTextCursor = 0;
         EndComposition?.Invoke(this, new(text));
+    }
+
+    protected virtual void OnCancelComposition()
+    {
+        IsComposition = false;
+        CompositionText = string.Empty;
+        CompositionTextCursor = 0;
+        CancelComposition?.Invoke(this, EventArgs.Empty);
     }
 
     protected virtual void Dispose(bool disposing)

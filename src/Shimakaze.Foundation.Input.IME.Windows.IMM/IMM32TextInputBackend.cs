@@ -1,9 +1,13 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.ComponentModel;
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
+
+using Shimakaze.Foundation.Windowing;
 
 using Silk.NET.Windowing;
 
@@ -27,23 +31,25 @@ public unsafe class IMM32TextInputBackend : TextInputBackend
             var himc = Win32.ImmGetContext(_hWND);
             try
             {
-                return Win32.ImmGetOpenStatus(himc);
+                return !himc.IsNull;
             }
             finally
             {
                 Win32.ImmReleaseContext(_hWND, himc);
             }
         }
-
         set
         {
-            var himc = Win32.ImmGetContext(_hWND);
-            try
+            if (!value)
             {
-                Win32.ImmSetOpenStatus(himc, value);
+                var himc = Win32.ImmGetContext(_hWND);
+                Win32.ImmAssociateContext(_hWND, HIMC.Null);
+                Win32.ImmDestroyContext(himc);
             }
-            finally
+            else
             {
+                var himc = Win32.ImmCreateContext();
+                Win32.ImmAssociateContext(_hWND, himc);
                 Win32.ImmReleaseContext(_hWND, himc);
             }
         }
@@ -51,29 +57,31 @@ public unsafe class IMM32TextInputBackend : TextInputBackend
 
     public override bool CanSetCandidateWindow => true;
 
-    public override void Initialize(IWindow window)
+    public override void Initialize(PlatformWindow window)
     {
-        if (window is not { Native.Win32: not null })
+        var native = window.DangerousGetNative();
+        if (native is not { Native.Win32: not null })
             throw new NotSupportedException("It's not Win32 Window!");
 
-        _hWND = new(window.Native.Win32.Value.Hwnd);
+        _hWND = new(native.Native.Win32.Value.Hwnd);
         _hGC = GCHandle.Alloc(this);
 
-        Win32.SetWindowSubclass(_hWND, &WndProc, 1, (nuint)GCHandle.ToIntPtr(_hGC));
+        if (!Win32.SetWindowSubclass(_hWND, &WndProc, 1, (nuint)GCHandle.ToIntPtr(_hGC)))
+            throw new Win32Exception();
+        IsEnabled = false;
     }
 
     public override void SetCandidateWindow(Point point)
     {
-        HIMC himc = Win32.ImmGetContext(_hWND);
+        var himc = Win32.ImmGetContext(_hWND);
         try
         {
-            CANDIDATEFORM cf = new()
+            COMPOSITIONFORM composition = new()
             {
-                dwStyle = Win32.CFS_CANDIDATEPOS,
-                ptCurrentPos = point,
+                dwStyle = Win32.CFS_POINT,
+                ptCurrentPos = point
             };
-
-            Win32.ImmSetCandidateWindow(himc, &cf);
+            Win32.ImmSetCompositionWindow(himc, &composition);
         }
         finally
         {
@@ -82,7 +90,7 @@ public unsafe class IMM32TextInputBackend : TextInputBackend
     }
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvStdcall)])]
-    private static unsafe LRESULT WndProc(HWND hWnd, uint uMsg, WPARAM wParam, LPARAM lParam, nuint uIdSubclass, nuint dwRefData)
+    private static LRESULT WndProc(HWND hWnd, uint uMsg, WPARAM wParam, LPARAM lParam, nuint uIdSubclass, nuint dwRefData)
     {
         if (dwRefData is not 0)
         {
@@ -90,8 +98,21 @@ public unsafe class IMM32TextInputBackend : TextInputBackend
 
             switch (uMsg)
             {
+                case IMM32.WM_IME_SETCONTEXT:
+                    if (wParam.Value is not 0 && @this.IsEnabled)
+                    {
+                        uint lParam64 = (uint)lParam.Value;
+                        lParam64 &= ~Win32.ISC_SHOWUICOMPOSITIONWINDOW;
+                        lParam = (int)lParam64;
+                    }
+                    break;
+
+                case IMM32.WM_IME_NOTIFY when wParam.Value is IMM32.IMN_CLOSECANDIDATE:
+                    @this.OnCancelComposition();
+                    break;
+
                 case IMM32.WM_IME_STARTCOMPOSITION:
-                    @this.OnHandleStartComposition();
+                    @this.OnStartComposition();
                     break;
 
                 case IMM32.WM_IME_COMPOSITION:
@@ -105,11 +126,6 @@ public unsafe class IMM32TextInputBackend : TextInputBackend
         }
 
         return Win32.DefSubclassProc(hWnd, uMsg, wParam, lParam);
-    }
-
-    private void OnHandleStartComposition()
-    {
-        OnStartComposition();
     }
 
     private void OnHandleComposition(HWND hWnd, LPARAM lParam)
@@ -130,8 +146,11 @@ public unsafe class IMM32TextInputBackend : TextInputBackend
                 null,
                 0);
 
-            if (len <= 0)
+            if (len is 0)
+            {
+                OnHandleEndComposition(hWnd);
                 return;
+            }
 
             var cursor = Win32.ImmGetCompositionString(
                 himc,
@@ -194,6 +213,8 @@ public unsafe class IMM32TextInputBackend : TextInputBackend
     {
         if (_disposedValue)
             return;
+
+        IsEnabled = false;
 
         if (disposing)
             _hGC.Free();
