@@ -1,7 +1,5 @@
 ﻿using Shimakaze.Foundation.Runtime;
 
-using Silk.NET.Windowing;
-
 namespace Shimakaze.Foundation.Windowing;
 
 public class PlatformWindowManager() : IApplicationLifecycle, IDisposable

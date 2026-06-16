@@ -38,7 +38,7 @@ public partial class PlatformWindow : IDisposable
         set => _native.VSync = value;
     }
 
-    internal bool IsClosing => _native.IsClosing;
+    internal bool IsClosing { get; private set; }
 
     /// <summary>
     /// 首次按键重复延迟（秒），默认 0.5 秒
@@ -95,7 +95,7 @@ public partial class PlatformWindow : IDisposable
         native.FileDrop += OnFileDrop;
         native.Resize += OnResize;
         native.FramebufferResize += OnFramebufferResize;
-        native.Closing += () => OnClosing(false);
+        native.Closing += OnClosing;
         native.FocusChanged += OnFocusChanged;
         native.Load += OnInitialize;
         native.Update += OnUpdate;
@@ -174,15 +174,26 @@ public partial class PlatformWindow : IDisposable
     protected virtual void OnRender(double deltaTime)
         => Render?.Invoke(this, new(deltaTime));
 
-    protected virtual void OnClosing(bool cancel)
+    protected virtual void OnClosing(CancelEventArgs cancelEventArgs)
     {
-        CancelEventArgs cancelEventArgs = new(cancel);
         Closing?.Invoke(this, cancelEventArgs);
         if (cancelEventArgs.Cancel)
             _native.IsClosing = false;
+    }
+
+    protected virtual void OnClosed()
+    {
+        IsClosing = true;
+        Closed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void OnClosing()
+    {
+        CancelEventArgs cancelEventArgs = new();
+        OnClosing(cancelEventArgs);
 
         if (_native.IsClosing)
-            Closed?.Invoke(this, EventArgs.Empty);
+            OnClosed();
     }
 
     protected virtual void OnFileDrop(string[] paths)
